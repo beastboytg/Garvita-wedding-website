@@ -1,0 +1,114 @@
+<!-- ====================================================================================================
+   GARVITA & UTKARSH WEDDING INVITATION — DESIGN SYSTEM & SPECIFICATION
+   ----------------------------------------------------------------------------------------------------
+   THEME CONCEPT: "Written in the Stars" — Celestial Royal Indian Wedding
+   
+   [1] EXACT 4 COLORS:
+       • Primary Cosmic Base:    #0D0A14 (Deep Nebula Midnight — intro & laptop outer sides)
+       • Royal Heritage Accent:  #4A0E17 (Velvet Royal Maroon)
+       • Starlight Accent:       #C5A059 / #E2C98F (Antique Champagne Gold)
+       • Light Canvas / Text:    #FAF6F0 (Warm Silk Ivory — hero bottom fade target)
+
+   [2] FONT FAMILIES:
+       • Editorial Serif:        'Cormorant Garamond', Georgia, serif
+       • Romantic Script:        'Great Vibes', cursive
+       • Clean Body Text:        'Plus Jakarta Sans', sans-serif
+       • Traditional Accent:     'Rozha One', serif
+==================================================================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0A14">
+  <title>Garvita &amp; Utkarsh</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="main.css">
+</head>
+<body class="is-intro-locked">
+
+  <!-- ============================================================
+       1. INTRO VIDEO OVERLAY (First Frame -> Tap Anywhere -> Play)
+  ============================================================ -->
+  <div class="intro-overlay" id="introOverlay" data-state="idle" role="dialog" aria-modal="true" aria-label="Wedding Intro Video">
+    <div class="intro-stage" id="introStage" role="button" tabindex="0" aria-label="Tap anywhere to play wedding intro">
+      <img
+        class="intro-poster"
+        id="introPoster"
+        src="images/intro_first_frame.jpg"
+        alt="Every beautiful story begins somewhere"
+        draggable="false"
+      >
+      <video
+        class="intro-video"
+        id="introVideo"
+        src="images/intro_video_mobile.mp4"
+        poster="images/intro_first_frame.jpg"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
+
+      <div class="intro-prompt" id="introPrompt">
+        <span class="intro-prompt-pill">Tap anywhere to begin</span>
+      </div>
+    </div>
+
+    <button type="button" class="intro-skip-btn" id="skipBtn" aria-label="Skip intro video">
+      Skip
+    </button>
+  </div>
+
+  <!-- ============================================================
+       2. HERO / HEADER SECTION (Last Frame + White Glow + Date & City)
+  ============================================================ -->
+  <main class="page-shell" id="pageShell">
+    <header class="hero-section" id="heroSection">
+      <img
+        class="hero-bg-img"
+        src="images/hero_last_frame.png"
+        alt="Two different journeys, one destination, forever"
+        draggable="false"
+      >
+
+      <!-- Soft whitish radial background behind the text part only -->
+      <div class="hero-text-glow" aria-hidden="true"></div>
+
+      <!-- Floating golden petals -->
+      <div class="hero-petals" id="heroPetals" aria-hidden="true"></div>
+
+      <!-- Enhanced Text + Date & City -->
+      <div class="hero-text-block">
+        <p class="hero-quote-line">Two Different Journeys.</p>
+        <p class="hero-quote-line">One Destination.</p>
+        <p class="hero-quote-forever">Forever.</p>
+
+        <div class="hero-ornament" aria-hidden="true">
+          <span class="orn-line"></span>
+          <span class="orn-dot"></span>
+          <span class="orn-diamond"></span>
+          <span class="orn-dot"></span>
+          <span class="orn-line"></span>
+        </div>
+
+        <p class="hero-date-place">
+          8<sup>th</sup> February 2027 <span class="hero-sep">|</span> Kanpur
+        </p>
+      </div>
+
+      <!-- Gradual fade-out at the bottom into the next section -->
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+    </header>
+
+    <!-- Minimal Next Section Surface (to show the hero bottom fade cleanly) -->
+    <section class="next-section-canvas" id="nextSection" aria-label="Next section"></section>
+  </main>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
