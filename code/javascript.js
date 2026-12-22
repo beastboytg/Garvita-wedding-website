@@ -82,4 +82,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Automatically transition to hero when the video finishes
   video.addEventListener('ended', revealHero, { once: true });
+
+  // =================================================================
+  // BARAAT HORSE & CHARIOT SCROLL ANIMATION (Half-Page Section)
+  // =================================================================
+  const baraatSection = document.getElementById('baraatSection');
+  const baraatRig     = document.getElementById('baraatRig');
+  const baraatBg      = document.getElementById('baraatBg');
+  const flowerTrail   = document.getElementById('baraatFlowerTrail');
+
+  // Build real transparent flower trail under the chariot section
+  const trailFlowers = [];
+  if (flowerTrail) {
+    const flowerImgs = [
+      'images/f-marigold.webp',
+      'images/f-blush.webp',
+      'images/f-lilac.webp'
+    ];
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const pct = 4 + (i / (count - 1)) * 90;
+      const src = flowerImgs[i % flowerImgs.length];
+      const el = document.createElement('img');
+      el.className = 'trail-flower';
+      el.src = src;
+      el.alt = '';
+      el.draggable = false;
+      el.style.left = `${pct}%`;
+      el.dataset.threshold = (1 - i / (count - 1)).toFixed(3);
+      flowerTrail.appendChild(el);
+      trailFlowers.push(el);
+    }
+  }
+
+  if (baraatSection && baraatRig && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+
+    function updateBaraatScroll() {
+      ticking = false;
+      const rect = baraatSection.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+
+      // Progress 0 when section enters bottom of viewport -> 1 when it leaves top
+      const total = vh + rect.height;
+      const raw = (vh - rect.top) / total;
+      const progress = Math.max(0, Math.min(1, raw));
+
+      // Glide chariot from completely off-screen right (+240%) to completely off-screen left (-240%)
+      const xPercent = 240 - progress * 480;
+      baraatRig.style.transform = `translate3d(${xPercent.toFixed(2)}%, 0, 0)`;
+
+      // Fade in SVG flowers under the chariot as it moves right-to-left
+      trailFlowers.forEach((flower) => {
+        const threshold = parseFloat(flower.dataset.threshold || '0');
+        if (progress >= threshold * 0.85) {
+          flower.classList.add('is-bloomed');
+        } else {
+          flower.classList.remove('is-bloomed');
+        }
+      });
+
+      // Subtle vertical parallax on the section 2 background
+      if (baraatBg) {
+        const bgY = (progress - 0.5) * -28;
+        baraatBg.style.transform = `translate3d(0, ${bgY.toFixed(1)}px, 0)`;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateBaraatScroll);
+      }
+    }, { passive: true });
+
+    updateBaraatScroll();
+  }
 });
