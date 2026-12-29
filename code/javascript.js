@@ -158,4 +158,120 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateBaraatScroll();
   }
+
+  // =================================================================
+  // SCRATCH CARD REVEAL (8th February 2027)
+  // =================================================================
+  const scratchCanvas = document.getElementById('scratchCanvas');
+  const scratchFrame  = document.getElementById('scratchCardFrame');
+  const scratchStage  = document.getElementById('scratchStage');
+
+  if (scratchCanvas && scratchFrame) {
+    const ctx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+    let isDrawing = false;
+    let isRevealed = false;
+    let strokeCount = 0;
+
+    function initScratchFoil() {
+      const rect = scratchFrame.getBoundingClientRect();
+      const w = rect.width || 320;
+      const h = rect.height || 176;
+      scratchCanvas.width = w;
+      scratchCanvas.height = h;
+
+      const foilImg = new Image();
+      foilImg.onload = () => {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(foilImg, 0, 0, w, h);
+      };
+      foilImg.onerror = () => {
+        // Fallback metallic gold gradient if image fails to load
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#E2C98F');
+        grad.addColorStop(0.5, '#C5A059');
+        grad.addColorStop(1, '#9E7735');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      };
+      foilImg.src = 'images/scratch_card_plain.png';
+    }
+
+    function getPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function revealScratchCard() {
+      if (isRevealed) return;
+      isRevealed = true;
+      scratchFrame.classList.add('is-started', 'is-revealed');
+      if (scratchStage) scratchStage.classList.add('is-revealed');
+    }
+
+    function scratchAt(e) {
+      if (!isDrawing || isRevealed) return;
+      const pos = getPos(e);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fade out the scratch card and reveal the back + countdown as soon as scratching starts
+      revealScratchCard();
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => { isDrawing = true; scratchAt(e); });
+    window.addEventListener('mousemove', scratchAt);
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+
+    scratchCanvas.addEventListener('touchstart', (e) => { isDrawing = true; scratchAt(e); }, { passive: true });
+    scratchCanvas.addEventListener('touchmove', (e) => { if (isDrawing) { e.preventDefault(); scratchAt(e); } }, { passive: false });
+    scratchCanvas.addEventListener('touchend', () => { isDrawing = false; });
+
+    initScratchFoil();
+  }
+
+  // =================================================================
+  // LIVE COUNTDOWN TIMER (8th February 2027, 7:00 PM IST)
+  // =================================================================
+  const cdDays    = document.getElementById('cd-days');
+  const cdHours   = document.getElementById('cd-hours');
+  const cdMinutes = document.getElementById('cd-minutes');
+  const cdSeconds = document.getElementById('cd-seconds');
+
+  if (cdDays && cdHours && cdMinutes && cdSeconds) {
+    const targetDate = new Date('2027-02-08T19:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMinutes.textContent = '00';
+        cdSeconds.textContent = '00';
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+
+      cdDays.textContent    = String(d).padStart(2, '0');
+      cdHours.textContent   = String(h).padStart(2, '0');
+      cdMinutes.textContent = String(m).padStart(2, '0');
+      cdSeconds.textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 250);
+  }
 });

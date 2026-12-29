@@ -17,6 +17,7 @@
 ==================================================================================================== -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -26,33 +27,25 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="main.css">
 </head>
+
 <body class="is-intro-locked">
 
   <!-- ============================================================
        1. INTRO VIDEO OVERLAY (First Frame -> Tap Anywhere -> Play)
   ============================================================ -->
-  <div class="intro-overlay" id="introOverlay" data-state="idle" role="dialog" aria-modal="true" aria-label="Wedding Intro Video">
+  <div class="intro-overlay" id="introOverlay" data-state="idle" role="dialog" aria-modal="true"
+    aria-label="Wedding Intro Video">
     <div class="intro-stage" id="introStage" role="button" tabindex="0" aria-label="Tap anywhere to play wedding intro">
-      <img
-        class="intro-poster"
-        id="introPoster"
-        src="images/intro_first_frame.jpg"
-        alt="Every beautiful story begins somewhere"
-        draggable="false"
-      >
-      <video
-        class="intro-video"
-        id="introVideo"
-        src="images/intro_video_mobile.mp4"
-        poster="images/intro_first_frame.jpg"
-        playsinline
-        webkit-playsinline
-        preload="auto"
-      ></video>
+      <img class="intro-poster" id="introPoster" src="images/intro_first_frame.jpg"
+        alt="Every beautiful story begins somewhere" draggable="false">
+      <video class="intro-video" id="introVideo" src="images/intro_video_mobile.mp4"
+        poster="images/intro_first_frame.jpg" playsinline webkit-playsinline preload="auto"></video>
 
       <div class="intro-prompt" id="introPrompt">
         <span class="intro-prompt-pill">Tap anywhere to begin</span>
@@ -69,12 +62,8 @@
   ============================================================ -->
   <main class="page-shell" id="pageShell">
     <header class="hero-section" id="heroSection">
-      <img
-        class="hero-bg-img"
-        src="images/hero_last_frame.png"
-        alt="Two different journeys, one destination, forever"
-        draggable="false"
-      >
+      <img class="hero-bg-img" src="images/hero_last_frame.png" alt="Two different journeys, one destination, forever"
+        draggable="false">
 
       <!-- Soft whitish radial background behind the text part only -->
       <div class="hero-text-glow" aria-hidden="true"></div>
@@ -113,10 +102,14 @@
       <div class="baraat-stage">
         <div class="baraat-flower-trail" id="baraatFlowerTrail" aria-hidden="true"></div>
         <div class="baraat-rig" id="baraatRig">
-          <img class="baraat-part part-chariot" src="images/chairiot animation/chairot body with jiju.png" alt="Utkarsh on Royal Chariot" draggable="false">
-          <img class="baraat-part part-hand" src="images/chairiot animation/jiju right hand.png" alt="" draggable="false">
-          <img class="baraat-part part-wheel part-wheel-front" src="images/chairiot animation/04_right_wheel.png" alt="" draggable="false">
-          <img class="baraat-part part-wheel part-wheel-back" src="images/chairiot animation/04_right_wheel.png" alt="" draggable="false">
+          <img class="baraat-part part-chariot" src="images/chairiot animation/chairot body with jiju.png"
+            alt="Utkarsh on Royal Chariot" draggable="false">
+          <img class="baraat-part part-hand" src="images/chairiot animation/jiju right hand.png" alt=""
+            draggable="false">
+          <img class="baraat-part part-wheel part-wheel-front" src="images/chairiot animation/04_right_wheel.png" alt=""
+            draggable="false">
+          <img class="baraat-part part-wheel part-wheel-back" src="images/chairiot animation/04_right_wheel.png" alt=""
+            draggable="false">
         </div>
       </div>
     </section>
@@ -145,7 +138,7 @@
         <h2 class="inv-name">Utkarsh</h2>
 
         <p class="inv-parents">
-          Son of Shri Sanjay &amp; Smt. Devi
+          Son of Shri Sanjay &amp; Smt. Babita Devi
         </p>
 
         <p class="inv-welcome">
@@ -160,9 +153,102 @@
         </div>
       </div>
     </section>
-    <section class="scratch-card-reveal-date" id="scratchCard" aria-label="Scratch Card Reveal"></section>
+    <!-- ============================================================
+         5. SCRATCH CARD REVEAL DATE SECTION (1-to-1 Royal Design)
+    ============================================================ -->
+    <section class="scratch-card-reveal-date" id="scratchCard" aria-label="Scratch Card Reveal">
+      <div class="scratch-arch-card" id="scratchStage">
+        <!-- Pre-scratch decorative header -->
+        <div class="scratch-pre-header" id="scratchPreHeader">
+
+
+
+          <h2 class="scratch-title">✦ Save the Date ✦</h2>
+          <p class="scratch-subtag"><span></span>शुभ मुहूर्त<span></span></p>
+        </div>
+
+        <!-- Royal Gold Foil Scratch Card -->
+        <div class="scratch-card-frame" id="scratchCardFrame">
+          <!-- Revealed Design (behind scratch foil, slides in when scratched) -->
+          <div class="scratch-reveal-layer" id="scratchRevealLayer">
+            <span class="reveal-tag">Save the Date</span>
+            <p class="reveal-date">8<sup>th</sup> February 2027</p>
+            <div class="reveal-divider" aria-hidden="true">
+              <span class="s-line"></span>
+              <span class="s-diamond"></span>
+              <span class="s-line"></span>
+            </div>
+            <p class="reveal-city">Kanpur · India</p>
+          </div>
+
+          <!-- Interactive Gold Foil Canvas (uses scratch_card_plain.png) -->
+          <canvas class="scratch-canvas" id="scratchCanvas"
+            aria-label="Scratch here to reveal the wedding date"></canvas>
+
+          <!-- Ribbon & Wax Seal Overlay (fades out when scratching starts) -->
+          <img class="scratch-ribbon-seal" id="scratchRibbon" src="images/ribbon_seal.png" alt="" draggable="false">
+
+          <!-- "SCRATCH HERE" + Pointer Icon (fades out when scratching starts) -->
+          <div class="scratch-here-overlay" id="scratchHereOverlay" aria-hidden="true">
+            <p class="scratch-here-text">✦ &nbsp; SCRATCH HERE &nbsp; ✦</p>
+          </div>
+
+          <!-- Animated White Finger/Touch Dot making a slanted-edge N shape -->
+          <span class="scratch-guide-dot" id="scratchGuideDot" aria-hidden="true"></span>
+        </div>
+
+        <!-- Countdown Timer (Hidden until scratch card is completely scratched; shifts footer down) -->
+        <div class="scratch-countdown" id="scratchCountdown" aria-live="polite">
+          <div class="cd-arch-block">
+            <span class="cd-arch-num" id="cd-days">00</span>
+            <span class="cd-arch-label">Days</span>
+          </div>
+          <div class="cd-arch-block">
+            <span class="cd-arch-num" id="cd-hours">00</span>
+            <span class="cd-arch-label">Hours</span>
+          </div>
+          <div class="cd-arch-block">
+            <span class="cd-arch-num" id="cd-minutes">00</span>
+            <span class="cd-arch-label">Minutes</span>
+          </div>
+          <div class="cd-arch-block">
+            <span class="cd-arch-num" id="cd-seconds">00</span>
+            <span class="cd-arch-label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Bottom prompt (shifted down when countdown appears) -->
+        <div class="scratch-pre-footer" id="scratchPreFooter">
+          <div class="scratch-lotus-rule" aria-hidden="true">
+            <span class="s-line"></span>
+            <span class="s-lotus">❀</span>
+            <span class="s-line"></span>
+          </div>
+          <p class="scratch-couple-wrap" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+              <symbol xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                version="1.1" viewBox="0 0 128 128" xml:space="preserve" id="svgrepo-307179">
+                <polygon points="27.4,27.4 32.5,30.3 27.4,33.2 " />
+                <polygon points="37.5,27.4 32.5,30.3 37.5,33.2 " />
+                <circle cx="32.5" cy="13.5" r="10.1" />
+                <circle cx="89.3" cy="18.5" r="10.1" />
+                <path
+                  d="M120.2,65.1c0,0,0-0.1-0.1-0.1l-9.2-25.3c-0.4-1.1-1-2.2-1.7-3.1c2.2-4.4,2.3-9.9-0.4-14.5l-6.3-10.9  c-2.7-4.7-7.7-7.6-13.1-7.6S79,6.5,76.3,11.1L70,22.1c-2.7,4.6-2.6,10-0.4,14.5c-0.7,0.9-1.3,2-1.7,3.1l-5,13.9L56,34.6  c-1.7-4.8-6.1-8.3-10.8-8.3h-5.1c0,0-7.8,21.9-7.6,22.1c0.2,0.2-7.6-22.1-7.6-22.1h-5.1c-7,0-12.6,5.7-12.6,12.6v30.9  c0,2.4,2,4.4,4.4,4.4s4.4-2,4.4-4.4V41.4c0-0.7,0.6-1.3,1.3-1.3c0.7,0,1.3,0.6,1.3,1.3V118c0,3.8,2.8,6.8,6.3,6.8s6.3-3.1,6.3-6.8  V74.3c0-0.7,0.6-1.3,1.3-1.3s1.3,0.6,1.3,1.3V118c0,3.8,2.8,6.8,6.3,6.8s6.3-3.1,6.3-6.8V41.4c0-0.7,0.6-1.3,1.3-1.3  c0.5,0,1,0.3,1.2,0.8l9.8,26.9c0.8,2.3,3.4,3.5,5.7,2.7c1.2-0.4,2.1-1.4,2.6-2.5l0,0l8.4-23c0.2-0.5,0.7-0.9,1.3-0.8l0,0l0.4,0  c0.4,5.8,1,11.4,1.9,16.9c-9.4,14.6-15,36.8-15.4,61.1l0,2.6h51.8l0-2.6c-0.4-24.4-6-46.6-15.4-61.1c0.9-5.4,1.6-11.1,1.9-16.9  l0.4,0l0,0c0.6,0,1.1,0.3,1.3,0.8l8.4,23l0,0c0.8,2.3,3.4,3.5,5.7,2.6C119.8,69.9,121,67.4,120.2,65.1z M112.7,122.3H66.1  c0.4-25,6.4-47,15.5-60.6c-1.5-8.5-2.4-17.9-2.4-27.8h2.5L89,47.7c0,0.7,8.1-13.8,8.1-13.8h0h2.5c-0.1,9.9-0.9,19.3-2.4,27.8  C106.3,75.3,112.4,97.3,112.7,122.3z M107.4,34.5c-2.3-2-5.3-3.2-8.4-3.2H79.8c-3.1,0-6.1,1.1-8.4,3.2c-1.5-3.5-1.3-7.6,0.7-11.2  l6.3-10.9c2.2-3.8,6.3-6.3,10.9-6.3c4.7,0,8.8,2.5,10.9,6.3l6.3,10.9C108.7,26.9,108.8,31,107.4,34.5z" />
+              </symbol>
+            </svg>
+            <svg class="scratch-couple-icon" viewBox="0 0 128 128" aria-hidden="true">
+              <use href="#svgrepo-307179" />
+            </svg>
+          </p>
+          <p class="scratch-ido">
+            <span></span>The Day we become ONE!<span></span>
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="javascript.js"></script>
 </body>
+
 </html>

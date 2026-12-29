@@ -684,10 +684,422 @@ body:not(.is-intro-locked) .hero-text-block {
   transform: rotate(45deg);
 }
 
+/* =================================================================
+   5. SCRATCH CARD REVEAL DATE SECTION (1-to-1 Royal Design)
+================================================================= */
 .scratch-card-reveal-date {
   width: 100%;
-  min-height: 45dvh;
+  min-height: 100dvh;
+  padding: 135px 18px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
   background-color: transparent;
+  background-image: url("images/Ornate Purple and Gold Ganesha Invitation Background.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.scratch-arch-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  padding: 12px 20px 36px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scratch-pre-header,
+.scratch-pre-footer {
+  width: 100%;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.scratch-ganesh {
+  margin-bottom: 4px;
+}
+
+.scratch-lotus-rule,
+.reveal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 10px;
+}
+
+.s-line {
+  width: 52px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne-gold));
+}
+
+.s-line:last-child {
+  transform: scaleX(-1);
+}
+
+.s-lotus {
+  font-size: 16px;
+  color: var(--champagne-gold);
+  line-height: 1;
+}
+
+.s-diamond {
+  width: 6px;
+  height: 6px;
+  background-color: var(--starlight-gold);
+  transform: rotate(45deg);
+}
+
+.scratch-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 7.5vw, 35px);
+  font-style: italic;
+  font-weight: 600;
+  color: #6E1420;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.scratch-subtag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7A5A3A;
+  margin-bottom: 20px;
+}
+
+.scratch-subtag span {
+  width: 28px;
+  height: 1px;
+  background-color: rgba(197, 160, 89, 0.65);
+}
+
+.scratch-card-frame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 842 / 464;
+  border-radius: 24px;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+  filter: drop-shadow(0 12px 24px rgba(74, 14, 23, 0.28));
+}
+
+/* Ribbon & Wax Seal image layered on top of scratch card */
+.scratch-ribbon-seal {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 74%;
+  height: auto;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+/* "SCRATCH HERE" + hand icon */
+.scratch-here-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 25%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.scratch-here-text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #5A1019;
+}
+
+.scratch-here-hand {
+  display: block;
+}
+
+/* Fade out ribbon and "SCRATCH HERE" as soon as scratching starts */
+.scratch-card-frame.is-started .scratch-ribbon-seal,
+.scratch-card-frame.is-revealed .scratch-ribbon-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.scratch-card-frame.is-started .scratch-here-overlay,
+.scratch-card-frame.is-revealed .scratch-here-overlay {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.scratch-reveal-layer {
+  position: absolute;
+  inset: 4px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, #261630 0%, var(--cosmic-midnight) 100%);
+  border: 1px solid rgba(226, 201, 143, 0.45);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  user-select: none;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.2s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scratch-card-frame.is-started .scratch-reveal-layer,
+.scratch-card-frame.is-revealed .scratch-reveal-layer {
+  opacity: 1;
+}
+
+.scratch-card-frame.is-revealed .scratch-reveal-layer {
+  transform: scale(1.02);
+}
+
+/* Keep Save the Date & शुभ मुहूर्त header visible after reveal */
+
+/* Arched Red & Gold Countdown Blocks (expand on reveal, shifting footer down) */
+.scratch-countdown {
+  width: 100%;
+  max-width: 340px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  transition:
+    max-height 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease 0.15s,
+    margin-top 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.scratch-arch-card.is-revealed .scratch-countdown {
+  max-height: 150px;
+  opacity: 1;
+  margin-top: 22px;
+  transform: translateY(0);
+}
+
+.cd-arch-block {
+  background: linear-gradient(180deg, #741522 0%, #560E18 100%);
+  border: 1.5px solid #C5A059;
+  border-radius: 999px 999px 8px 8px;
+  padding: 16px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(74, 14, 23, 0.22), inset 0 1px 0 rgba(242, 215, 138, 0.25);
+}
+
+.cd-arch-num {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 6.5vw, 30px);
+  font-weight: 600;
+  line-height: 1;
+  color: #F2D78A;
+  margin-bottom: 5px;
+}
+
+.cd-arch-label {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 500;
+  color: #F2D78A;
+  letter-spacing: 0.03em;
+}
+
+.reveal-tag {
+  font-family: var(--font-script);
+  font-size: 26px;
+  color: var(--starlight-silk);
+  margin-bottom: 2px;
+}
+
+.reveal-date {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 7vw, 32px);
+  font-weight: 600;
+  color: var(--starlight-gold);
+  line-height: 1.15;
+  text-shadow: 0 0 22px rgba(226, 201, 143, 0.65);
+}
+
+.reveal-date sup {
+  font-size: 0.6em;
+  vertical-align: super;
+}
+
+.reveal-divider {
+  margin: 8px auto;
+}
+
+.reveal-city {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--starlight-silk);
+  opacity: 0.88;
+}
+
+.scratch-pre-footer {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scratch-couple-wrap {
+  margin: 4px auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scratch-couple-icon {
+  width: 52px;
+  height: 52px;
+  fill: #6E1420;
+  filter: drop-shadow(0 2px 8px rgba(197, 160, 89, 0.35));
+}
+
+.scratch-ido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 5.2vw, 24px);
+  font-style: italic;
+  font-weight: 600;
+  color: #6E1420;
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+}
+
+.scratch-ido span {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne-gold));
+}
+
+.scratch-ido span:last-child {
+  transform: scaleX(-1);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.65s ease;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-card-frame.is-revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-card-frame.is-started .scratch-guide-dot,
+.scratch-card-frame.is-revealed .scratch-guide-dot {
+  animation: none !important;
+  opacity: 0;
+  display: none;
+  pointer-events: none;
+}
+
+/* White finger/touch dot animating in a slanted-edge N shape */
+.scratch-guide-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.3), 0 4px 12px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: scratchNMove 3.2s ease-in-out infinite;
+}
+
+@keyframes scratchNMove {
+  0% {
+    opacity: 0;
+    transform: translate3d(72px, 128px, 0) scale(1.15);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate3d(72px, 128px, 0) scale(0.92);
+  }
+  34% {
+    opacity: 0.95;
+    transform: translate3d(96px, 46px, 0) scale(0.92);
+  }
+  58% {
+    opacity: 0.95;
+    transform: translate3d(206px, 128px, 0) scale(0.92);
+  }
+  80% {
+    opacity: 0.95;
+    transform: translate3d(230px, 46px, 0) scale(0.92);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: translate3d(230px, 46px, 0) scale(1.15);
+  }
+}
+
+.scratch-hint {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6B5B4B;
+  transition: opacity 0.4s ease;
 }
 
 /* Respect reduced motion preferences */
