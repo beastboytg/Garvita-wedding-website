@@ -913,14 +913,14 @@ body:not(.is-intro-locked) .hero-text-block {
 
 .cd-arch-block {
   background: linear-gradient(180deg, #741522 0%, #560E18 100%);
-  border: 1.5px solid #C5A059;
+  border: 2px solid #E2C98F;
   border-radius: 999px 999px 8px 8px;
   padding: 16px 4px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(74, 14, 23, 0.22), inset 0 1px 0 rgba(242, 215, 138, 0.25);
+  box-shadow: 0 6px 16px rgba(74, 14, 23, 0.22), 0 0 0 1px rgba(197, 160, 89, 0.45), inset 0 1px 0 rgba(242, 215, 138, 0.3);
 }
 
 .cd-arch-num {

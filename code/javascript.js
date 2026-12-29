@@ -171,11 +171,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let isDrawing = false;
     let isRevealed = false;
     let strokeCount = 0;
+    let scratchedDistance = 0;
+    let lastPos = null;
 
     function initScratchFoil() {
       const rect = scratchFrame.getBoundingClientRect();
-      const w = rect.width || 320;
-      const h = rect.height || 176;
+      const w = Math.round(rect.width) || 320;
+      const h = Math.round(rect.height) || 176;
       scratchCanvas.width = w;
       scratchCanvas.height = h;
 
@@ -200,40 +202,78 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getPos(e) {
       const rect = scratchCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : e);
       return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
+        x: touch.clientX - rect.left,
+        y: touch.clientY - rect.top
       };
     }
 
     function revealScratchCard() {
       if (isRevealed) return;
       isRevealed = true;
+      isDrawing = false;
       scratchFrame.classList.add('is-started', 'is-revealed');
       if (scratchStage) scratchStage.classList.add('is-revealed');
+      scratchCanvas.style.opacity = '0';
+      scratchCanvas.style.pointerEvents = 'none';
     }
 
     function scratchAt(e) {
       if (!isDrawing || isRevealed) return;
+      scratchFrame.classList.add('is-started');
       const pos = getPos(e);
+
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+      ctx.arc(pos.x, pos.y, 18, 0, Math.PI * 2);
       ctx.fill();
 
-      // Fade out the scratch card and reveal the back + countdown as soon as scratching starts
-      revealScratchCard();
+      if (lastPos) {
+        scratchedDistance += Math.hypot(pos.x - lastPos.x, pos.y - lastPos.y);
+        // Connect consecutive points smoothly so fast swipes don't leave gaps
+        ctx.lineWidth = 36;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lastPos.x, lastPos.y);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+      lastPos = pos;
+      strokeCount++;
+
+      // Auto-complete reveal after a satisfying scratch (~420px dragged)
+      if (scratchedDistance >= 420) {
+        revealScratchCard();
+      }
     }
 
-    scratchCanvas.addEventListener('mousedown', (e) => { isDrawing = true; scratchAt(e); });
+    scratchCanvas.addEventListener('mousedown', (e) => {
+      isDrawing = true;
+      lastPos = null;
+      scratchAt(e);
+    });
     window.addEventListener('mousemove', scratchAt);
-    window.addEventListener('mouseup', () => { isDrawing = false; });
+    window.addEventListener('mouseup', () => {
+      isDrawing = false;
+      lastPos = null;
+    });
 
-    scratchCanvas.addEventListener('touchstart', (e) => { isDrawing = true; scratchAt(e); }, { passive: true });
-    scratchCanvas.addEventListener('touchmove', (e) => { if (isDrawing) { e.preventDefault(); scratchAt(e); } }, { passive: false });
-    scratchCanvas.addEventListener('touchend', () => { isDrawing = false; });
+    scratchCanvas.addEventListener('touchstart', (e) => {
+      isDrawing = true;
+      lastPos = null;
+      scratchAt(e);
+    }, { passive: true });
+    scratchCanvas.addEventListener('touchmove', (e) => {
+      if (isDrawing) {
+        e.preventDefault();
+        scratchAt(e);
+      }
+    }, { passive: false });
+    scratchCanvas.addEventListener('touchend', () => {
+      isDrawing = false;
+      lastPos = null;
+    });
 
     initScratchFoil();
   }
